@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>台灣消防設備火警系統 — 設備師考試精析</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/night.css" />
+  <script src="https://cdn.jsdelivr.net/npm/wordcloud@1.2.2/src/wordcloud2.min.js"></script>
+  <style>
+    :root {
+      --accent:  #e8643a;
+      --accent2: #4fc3f7;
+      --success: #81c784;
+      --warn:    #ffb74d;
+    }
+    .reveal { font-family: 'Segoe UI', 'Noto Sans TC', sans-serif; }
+    .reveal h1, .reveal h2, .reveal h3 {
+      font-family: 'Segoe UI', 'Noto Sans TC', sans-serif;
+      font-weight: 700; letter-spacing: -0.02em;
+    }
+    .reveal h1 { font-size: 2.2em; }
+    .reveal h2 { font-size: 1.45em; color: var(--accent2); }
+    .reveal .progress { color: var(--accent); }
+    .reveal .fragment { opacity: 0.2; }
+    .reveal .fragment.visible { opacity: 1; }
+
+    /* 封面 */
+    .title-slide { text-align: center; }
+    .title-slide .tag {
+      display: inline-block; background: var(--accent); color: #fff;
+      padding: 4px 14px; border-radius: 20px; font-size: 0.55em;
+      letter-spacing: 0.08em; margin-bottom: 0.8em; font-weight: 600;
+    }
+    .title-slide .subtitle { font-size: 0.72em; color: #aaa; margin-top: 0.5em; }
+    .title-slide .author   { margin-top: 2em; font-size: 0.5em; color: #888; }
+
+    /* 統計卡 */
+    .stat-row { display: flex; gap: 16px; justify-content: center; margin-top: 0.8em; }
+    .stat-card {
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 12px; padding: 16px 20px; text-align: center; flex: 1;
+    }
+    .stat-card .num   { font-size: 1.6em; font-weight: 800; color: var(--accent); line-height: 1; }
+    .stat-card .label { font-size: 0.4em; color: #ccc; margin-top: 6px; }
+
+    /* 優勢卡 */
+    .adv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 0.6em; }
+    .adv-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 0.6em; }
+    .adv-card {
+      background: rgba(255,255,255,0.05); border-top: 4px solid var(--accent2);
+      border-radius: 8px; padding: 14px; text-align: center;
+    }
+    .adv-card .adv-title { font-size: 0.48em; font-weight: 700; color: var(--accent2); margin-bottom: 6px; }
+    .adv-card .adv-desc  { font-size: 0.38em; color: #bbb; line-height: 1.6; }
+    .adv-card .adv-tag {
+      display: inline-block; font-size: 0.32em; padding: 2px 8px;
+      border-radius: 10px; margin-bottom: 6px; font-weight: 600;
+    }
+    .tag-hot { background: rgba(232,100,58,0.25); color: var(--accent); }
+    .tag-key { background: rgba(79,195,247,0.2); color: var(--accent2); }
+
+    /* VS 對比 */
+    .vs-grid { display: grid; grid-template-columns: 1fr 48px 1fr; gap: 0; align-items: start; margin-top: 0.5em; }
+    .vs-col { background: rgba(255,255,255,0.05); border-radius: 12px; padding: 14px; }
+    .vs-col.left-col  { border-top: 3px solid var(--accent2); }
+    .vs-col.right-col { border-top: 3px solid var(--warn); }
+    .vs-label { font-size: 0.65em; font-weight: 700; margin-bottom: 8px; }
+    .vs-label.left  { color: var(--accent2); }
+    .vs-label.right { color: var(--warn); }
+    .vs-center { display: flex; align-items: center; justify-content: center; font-size: 1.2em; font-weight: 900; color: #555; }
+    .vs-col ul { font-size: 0.38em; list-style: none; padding: 0; margin: 0; }
+    .vs-col ul li { padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .vs-col ul li:last-child { border-bottom: none; }
+    .vs-col ul li::before { content: "✦ "; opacity: 0.5; }
+
+    /* 表格 */
+    .data-table { width: 100%; border-collapse: collapse; font-size: 0.4em; margin-top: 0.6em; }
+    .data-table th {
+      background: rgba(79,195,247,0.15); color: var(--accent2);
+      padding: 8px 10px; text-align: center; border-bottom: 2px solid rgba(79,195,247,0.3);
+    }
+    .data-table td { padding: 7px 10px; border-bottom: 1px solid rgba(255,255,255,0.07); text-align: center; color: #ccc; }
+    .data-table tr:hover td { background: rgba(255,255,255,0.04); }
+    .data-table .highlight { color: var(--accent); font-weight: 700; }
+    .data-table .key-num { color: var(--warn); font-weight: 700; }
+
+    /* 引用框 */
+    .quote-box {
+      background: rgba(255,255,255,0.05); border-left: 4px solid var(--accent);
+      border-radius: 8px; padding: 16px 20px; margin: 0.6em 0;
+      font-size: 0.5em; color: #ddd; font-style: italic; line-height: 1.7;
+    }
+    .law-box {
+      background: rgba(79,195,247,0.07); border: 1px solid rgba(79,195,247,0.25);
+      border-radius: 8px; padding: 14px 18px; margin: 0.5em 0;
+      font-size: 0.42em; color: #ccc; line-height: 1.8;
+    }
+    .law-box .law-num { color: var(--accent2); font-weight: 700; font-size: 1.1em; margin-bottom: 4px; }
+    .warn-box {
+      background: rgba(255,183,77,0.1); border: 1px solid rgba(255,183,77,0.3);
+      border-radius: 8px; padding: 10px 16px; font-size: 0.4em; color: var(--warn); margin-top: 0.5em;
+    }
+
+    /* 步驟流程 */
+    .step-flow { display: flex; align-items: center; gap: 8px; margin-top: 0.8em; flex-wrap: wrap; justify-content: center; }
+    .step-box {
+      background: rgba(255,255,255,0.06); border-radius: 8px; padding: 10px 14px;
+      font-size: 0.38em; text-align: center; flex: 1; min-width: 90px;
+    }
+    .step-box .step-num { color: var(--accent2); font-weight: 700; font-size: 1.2em; }
+    .step-box .step-text { color: #ccc; margin-top: 4px; line-height: 1.4; }
+    .step-arrow { color: #555; font-size: 1.2em; }
+
+    /* 計算框 */
+    .calc-box {
+      background: rgba(232,100,58,0.1); border: 1px solid rgba(232,100,58,0.3);
+      border-radius: 10px; padding: 16px 20px; margin: 0.5em 0;
+      font-size: 0.45em; color: #fff; line-height: 1.9;
+    }
+    .calc-formula {
+      font-size: 1.2em; font-weight: 700; color: var(--accent);
+      text-align: center; padding: 8px 0;
+      border-top: 1px solid rgba(232,100,58,0.3);
+      border-bottom: 1px solid rgba(232,100,58,0.3);
+      margin: 8px 0;
+    }
+
+    /* 口訣卡 */
+    .mnemonic-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 0.6em; }
+    .mnemonic-card {
+      background: rgba(255,255,255,0.05); border-radius: 10px; padding: 14px;
+      border-left: 4px solid var(--warn);
+    }
+    .mnemonic-card .m-title { font-size: 0.45em; color: var(--warn); font-weight: 700; margin-bottom: 8px; }
+    .mnemonic-card .m-text  { font-size: 0.38em; color: #ccc; line-height: 1.8; }
+    .mnemonic-card .m-num   { font-size: 0.55em; color: var(--accent); font-weight: 800; }
+
+    /* 申論格式 */
+    .essay-box {
+      background: rgba(255,255,255,0.04); border-radius: 10px; padding: 16px;
+      font-size: 0.38em; color: #ccc; line-height: 1.9; text-align: left;
+    }
+    .essay-box .essay-title { color: var(--accent2); font-weight: 700; font-size: 1.2em; margin-bottom: 10px; border-bottom: 1px solid rgba(79,195,247,0.2); padding-bottom: 6px; }
+    .essay-box .essay-section { color: var(--accent); font-weight: 700; margin-top: 8px; }
+    .essay-box .essay-score { display: inline-block; background: rgba(232,100,58,0.2); color: var(--accent); padding: 2px 8px; border-radius: 10px; font-size: 0.9em; }
+
+    /* 封底 */
+    .end-slide { text-align: center; }
+    .end-slide .big-emoji { font-size: 3.5em; margin-bottom: 0.2em; line-height: 1; }
+
+    /* LIVE 動畫 */
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
+
+    /* 背景漸層（替代 AI 底圖）*/
+    .bg-fire {
+      background: radial-gradient(ellipse at 30% 50%, rgba(232,100,58,0.18) 0%, transparent 60%),
+                  radial-gradient(ellipse at 70% 30%, rgba(79,195,247,0.12) 0%, transparent 55%),
+                  #0d1117;
+    }
+    .bg-dark {
+      background: radial-gradient(ellipse at 50% 80%, rgba(79,195,247,0.12) 0%, transparent 60%),
+                  #0a0e1a;
+    }
+
+    /* 題號標籤 */
+    .q-badge {
+      display: inline-block; background: var(--accent); color: #fff;
+      padding: 3px 12px; border-radius: 20px; font-size: 0.42em;
+      font-weight: 700; margin-bottom: 0.4em; letter-spacing: 0.05em;
+    }
+
+    /* 趨勢列 */
+    .trend-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 0.42em; }
+    .trend-bar-wrap { flex: 1; height: 10px; background: rgba(255,255,255,0.08); border-radius: 5px; overflow: hidden; }
+    .trend-bar { height: 100%; border-radius: 5px; background: var(--accent2); }
+    .trend-label { flex: 0 0 160px; color: #ccc; }
+    .trend-pct { flex: 0 0 36px; color: var(--accent); font-weight: 700; text-align: right; }
+  </style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- ① 封面 -->
+<section style="background:radial-gradient(ellipse at 20% 50%, rgba(232,100,58,0.22) 0%, transparent 55%), radial-gradient(ellipse at 80% 30%, rgba(79,195,247,0.15) 0%, transparent 50%), #0d1117; background-size:cover;">
+  <div class="title-slide">
+    <div class="tag">消防設備師考試精析</div>
+    <h1 style="color:#fff; font-size:1.9em; line-height:1.2;">台灣消防設備<br><span style="color:var(--accent);">火警系統</span></h1>
+    <h2 style="color:var(--accent2); font-size:0.9em; margin-top:0.4em;">深入分析 × 申論考題彙整 × 計算實戰</h2>
+    <p class="subtitle">各類場所消防安全設備設置標準 · 第三章 警報設備</p>
+    <div class="stat-row" style="margin-top:1.2em;">
+      <div class="stat-card"><div class="num">28</div><div class="label">頁完整內容</div></div>
+      <div class="stat-card"><div class="num">6</div><div class="label">大類感知器</div></div>
+      <div class="stat-card"><div class="num">3</div><div class="label">申論範文解析</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ② 破冰文字雲 -->
+<section id="slide-wordcloud">
+  <h2 style="font-size:1.05em; margin-bottom:0.4em;">你最怕哪類考題？</h2>
+  <div style="display:grid; grid-template-columns:250px 1fr; gap:14px; height:460px;">
+    <div style="display:flex; flex-direction:column; gap:10px;">
+      <div style="background:rgba(255,255,255,0.06); border-radius:10px; padding:14px;">
+        <div style="font-size:0.38em; color:var(--accent2); font-weight:700; margin-bottom:8px;">輸入你的答案</div>
+        <input id="wc-input" type="text" placeholder="例：感知器計算、申論格式…" maxlength="20"
+          style="width:100%; padding:8px 12px; border-radius:8px; border:1px solid rgba(79,195,247,0.3);
+                 background:rgba(255,255,255,0.08); color:#fff; font-size:13px;
+                 box-sizing:border-box; font-family:inherit; outline:none;" />
+        <button id="wc-btn"
+          style="width:100%; margin-top:8px; padding:9px; background:var(--accent2); color:#0d1117;
+                 border:none; border-radius:8px; font-weight:700; font-size:13px; cursor:pointer;">
+          送出 ↵
+        </button>
+      </div>
+      <div style="background:rgba(255,255,255,0.06); border-radius:10px; padding:14px; flex:1; overflow:hidden; display:flex; flex-direction:column;">
+        <div style="font-size:0.38em; color:var(--accent2); font-weight:700; margin-bottom:8px;">
+          熱門答案
+          <span style="display:inline-block; background:#ff4757; color:#fff; padding:2px 7px;
+                       border-radius:10px; font-size:0.85em; animation:pulse 1.5s infinite;">LIVE</span>
+        </div>
+        <div id="wc-list" style="font-size:0.34em; overflow-y:auto; flex:1; color:#ccc;"></div>
+        <div style="margin-top:8px; font-size:0.32em; color:#666; border-top:1px solid rgba(255,255,255,0.08); padding-top:6px;">
+          總提交：<span id="wc-total" style="color:var(--accent); font-weight:700;">0</span>
+          不同答案：<span id="wc-unique" style="color:var(--accent2); font-weight:700;">0</span>
+        </div>
+      </div>
+    </div>
+    <div style="background:rgba(255,255,255,0.04); border-radius:12px; overflow:hidden; position:relative; border:1px solid rgba(255,255,255,0.07);">
+      <canvas id="wc-canvas" style="width:100%; height:100%; display:block;"></canvas>
+      <div id="wc-empty" style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); color:#444; font-size:0.42em; text-align:center; pointer-events:none; line-height:2;">
+        輸入第一個答案<br>文字雲就會出現 ✨
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ③ 法規體系三層架構 -->
+<section style="background:radial-gradient(ellipse at 70% 20%, rgba(79,195,247,0.14) 0%, transparent 55%), #0d1117;">
+  <h2>法規體系三層架構</h2>
+  <div class="step-flow" style="flex-direction:column; gap:0; margin-top:0.5em;">
+    <div style="background:rgba(232,100,58,0.15); border:1px solid rgba(232,100,58,0.4); border-radius:10px; padding:14px 20px; width:80%; text-align:center;">
+      <div style="font-size:0.5em; color:var(--accent); font-weight:700;">第一層：消防法（母法）</div>
+      <div style="font-size:0.38em; color:#aaa; margin-top:4px;">授權主管機關訂定各類場所消防安全設備設置標準</div>
+    </div>
+    <div style="color:#555; font-size:1.5em; line-height:1.2;">↓</div>
+    <div style="background:rgba(79,195,247,0.1); border:1px solid rgba(79,195,247,0.3); border-radius:10px; padding:14px 20px; width:80%; text-align:center;">
+      <div style="font-size:0.5em; color:var(--accent2); font-weight:700;">第二層：各類場所消防安全設備設置標準（子法）</div>
+      <div style="font-size:0.38em; color:#aaa; margin-top:4px;">規定各場所應設置哪些設備、設置數量與規格 ← <span style="color:var(--warn);">考試主戰場</span></div>
+    </div>
+    <div style="color:#555; font-size:1.5em; line-height:1.2;">↓</div>
+    <div style="background:rgba(129,199,132,0.1); border:1px solid rgba(129,199,132,0.3); border-radius:10px; padding:14px 20px; width:80%; text-align:center;">
+      <div style="font-size:0.5em; color:var(--success); font-weight:700;">第三層：消防安全設備審查及查驗作業基準</div>
+      <div style="font-size:0.38em; color:#aaa; margin-top:4px;">審圖、竣工查驗的操作準則</div>
+    </div>
+  </div>
+  <div class="adv-grid" style="margin-top:0.8em; grid-template-columns:repeat(3,1fr);">
+    <div class="adv-card"><div class="adv-title">第 112 條</div><div class="adv-desc">火警自動警報設備應設場所（甲～戊類）</div></div>
+    <div class="adv-card"><div class="adv-title">第 119 條</div><div class="adv-desc">感知器種類、警戒面積、安裝規定</div></div>
+    <div class="adv-card"><div class="adv-title">第 125 條</div><div class="adv-desc">受信總機設置位置與規格要求</div></div>
+  </div>
+</section>
+
+<!-- ④ 重要法條速查表 -->
+<section>
+  <h2>重要法條速查表</h2>
+  <table class="data-table">
+    <tr><th>條次</th><th>重點內容</th><th>申論頻率</th></tr>
+    <tr><td class="highlight">§112</td><td style="text-align:left;">火警自動警報設備應設場所分類（甲一～戊類）</td><td><span style="color:var(--accent);">★★★★★</span></td></tr>
+    <tr><td class="highlight">§113</td><td style="text-align:left;">免設火警自動警報設備之條件（樓地板面積≦500m² 等）</td><td><span style="color:var(--accent);">★★★★</span></td></tr>
+    <tr><td class="highlight">§119</td><td style="text-align:left;">感知器種類、警戒面積（附表三）、安裝高度上限</td><td><span style="color:var(--accent);">★★★★★</span></td></tr>
+    <tr><td class="highlight">§120</td><td style="text-align:left;">感知器不得設置之場所（廚房、塵埃多等）</td><td><span style="color:var(--accent);">★★★</span></td></tr>
+    <tr><td class="highlight">§121</td><td style="text-align:left;">手動報警設備設置規定（發信機、警鈴距離）</td><td><span style="color:var(--accent);">★★★</span></td></tr>
+    <tr><td class="highlight">§125</td><td style="text-align:left;">受信總機設置場所、高度、操作要求</td><td><span style="color:var(--accent);">★★★★</span></td></tr>
+    <tr><td class="highlight">§126</td><td style="text-align:left;">緊急廣播設備設置規定（音壓、廣播區域）</td><td><span style="color:var(--accent);">★★★</span></td></tr>
+    <tr><td class="highlight">§134</td><td style="text-align:left;">瓦斯漏氣火警自動警報設備應設場所</td><td><span style="color:var(--accent);">★★</span></td></tr>
+  </table>
+  <div class="warn-box">⚠️ 考試重點：§119 附表三的數字幾乎每年必考，熟記各感知器警戒面積！</div>
+</section>
+
+<!-- ⑤ 系統架構 VIZ -->
+<section>
+  <h2>火警系統整體架構對比</h2>
+  <p style="font-size:0.45em; color:#aaa; margin-bottom:0.5em;">拖曳滑桿查看「傳統P型」→「現代R型」架構演進</p>
+  <div style="position:relative; height:340px; border-radius:12px; overflow:hidden;">
+    <!-- Before：P型 -->
+    <div id="viz-before" style="position:absolute;inset:0; background:rgba(255,255,255,0.03); padding:16px; display:flex; flex-direction:column; justify-content:space-around;">
+      <div style="font-size:0.45em; color:var(--accent2); font-weight:700; text-align:center; margin-bottom:8px;">P 型系統架構</div>
+      <div style="display:flex; justify-content:space-around; align-items:center; flex:1;">
+        <div style="text-align:center;">
+          <div style="font-size:1.8em;">🔥</div>
+          <div style="font-size:0.32em; color:#aaa;">感知器群</div>
+          <div style="font-size:0.28em; color:#888;">每回路最多5個</div>
+        </div>
+        <div style="font-size:0.8em; color:#555;">──────</div>
+        <div style="text-align:center;">
+          <div style="font-size:1.8em;">📦</div>
+          <div style="font-size:0.32em; color:#aaa;">回路（Zone）</div>
+          <div style="font-size:0.28em; color:#888;">共通信號</div>
+        </div>
+        <div style="font-size:0.8em; color:#555;">──────</div>
+        <div style="text-align:center;">
+          <div style="font-size:1.8em;">🖥️</div>
+          <div style="font-size:0.32em; color:#aaa;">P型受信總機</div>
+          <div style="font-size:0.28em; color:#888;">顯示回路編號</div>
+        </div>
+      </div>
+      <div style="font-size:0.34em; color:#888; text-align:center; margin-top:8px; border-top:1px solid rgba(255,255,255,0.08); padding-top:8px;">
+        特點：配線多、成本低、維護困難、故障只知回路不知哪個感知器
+      </div>
+    </div>
+    <!-- After：R型 -->
+    <div id="viz-after" style="position:absolute;inset:0; background:rgba(79,195,247,0.05); clip-path:inset(0 100% 0 0); padding:16px; display:flex; flex-direction:column; justify-content:space-around;">
+      <div style="font-size:0.45em; color:var(--accent); font-weight:700; text-align:center; margin-bottom:8px;">R 型系統架構</div>
+      <div style="display:flex; justify-content:space-around; align-items:center; flex:1;">
+        <div style="text-align:center;">
+          <div style="font-size:1.8em;">🔥</div>
+          <div style="font-size:0.32em; color:#aaa;">智慧感知器</div>
+          <div style="font-size:0.28em; color:#888;">各有獨立地址</div>
+        </div>
+        <div style="font-size:0.8em; color:#4fc3f7;">═══════</div>
+        <div style="text-align:center;">
+          <div style="font-size:1.8em;">🔗</div>
+          <div style="font-size:0.32em; color:#aaa;">中繼器</div>
+          <div style="font-size:0.28em; color:#888;">信號轉換傳輸</div>
+        </div>
+        <div style="font-size:0.8em; color:#4fc3f7;">═══════</div>
+        <div style="text-align:center;">
+          <div style="font-size:1.8em;">🖥️</div>
+          <div style="font-size:0.32em; color:#aaa;">R型受信總機</div>
+          <div style="font-size:0.28em; color:#888;">精確到個別感知器</div>
+        </div>
+      </div>
+      <div style="font-size:0.34em; color:#81c784; text-align:center; margin-top:8px; border-top:1px solid rgba(79,195,247,0.15); padding-top:8px;">
+        特點：配線少、信號傳輸精確、可顯示個別感知器位置、適合大型建物
+      </div>
+    </div>
+    <div id="viz-divider" style="position:absolute;top:0;left:0;width:3px;height:100%; background:linear-gradient(to bottom,transparent,#4fc3f7,transparent); box-shadow:0 0 12px #4fc3f7; pointer-events:none;"></div>
+  </div>
+  <input id="viz-slider" type="range" min="0" max="100" value="0" style="width:80%; margin-top:12px; accent-color:var(--accent2);">
+  <div style="font-size:0.36em; color:#555; margin-top:4px;">← P型　　　　　　　　　　R型 →</div>
+  <script>
+    document.getElementById('viz-slider').addEventListener('input', function() {
+      const v = +this.value;
+      document.getElementById('viz-after').style.clipPath = `inset(0 ${100-v}% 0 0)`;
+      document.getElementById('viz-divider').style.left = v + '%';
+    });
+  </script>
+</section>
+
+<!-- ⑥ 感知器六大種類 -->
+<section>
+  <h2>感知器六大種類</h2>
+  <div class="adv-grid" style="grid-template-columns:repeat(3,1fr);">
+    <div class="adv-card fragment">
+      <div class="adv-tag tag-hot">差動式</div>
+      <div class="adv-title">差動式局限型／分布型</div>
+      <div class="adv-desc">偵測溫度急速上升（溫差變化率）<br>適用：倉庫、機房（4m以下）<br><span style="color:var(--warn);">⚠ 不適用：溫度急劇變化場所</span></div>
+    </div>
+    <div class="adv-card fragment">
+      <div class="adv-tag tag-key">定溫式</div>
+      <div class="adv-title">定溫式局限型／線型</div>
+      <div class="adv-desc">偵測溫度達設定值（特種60°C/一種70°C）<br>適用：廚房、鍋爐室、乾燥室<br><span style="color:var(--success);">✓ 耐溫度變化環境</span></div>
+    </div>
+    <div class="adv-card fragment">
+      <div class="adv-tag tag-key">補償式</div>
+      <div class="adv-title">補償式局限型</div>
+      <div class="adv-desc">差動＋定溫雙重功能<br>任一條件達到即動作<br><span style="color:var(--accent2);">適用：一般辦公室、旅館</span></div>
+    </div>
+    <div class="adv-card fragment">
+      <div class="adv-tag tag-hot">光電式</div>
+      <div class="adv-title">光電式局限型／分離型</div>
+      <div class="adv-desc">偵測煙霧（散光/遮光）<br>適用：寢室、走廊、樓梯間<br><span style="color:var(--warn);">⚠ 警戒面積最大（75m²）</span></div>
+    </div>
+    <div class="adv-card fragment">
+      <div class="adv-tag tag-key">離子式</div>
+      <div class="adv-title">離子式局限型</div>
+      <div class="adv-desc">偵測微小煙粒（輻射源游離）<br>反應快速，靈敏度高<br><span style="color:var(--accent);">適用：電腦機房、文件室</span></div>
+    </div>
+    <div class="adv-card fragment">
+      <div class="adv-tag tag-hot">火焰式</div>
+      <div class="adv-title">火焰式（紫外線/紅外線）</div>
+      <div class="adv-desc">偵測火焰輻射能<br>適用：石化廠、飛機庫、天花板極高場所<br><span style="color:var(--success);">✓ 無煙霧也能偵測</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ⑦ 感知器適用場所判斷 -->
+<section>
+  <h2>感知器適用場所判斷</h2>
+  <table class="data-table">
+    <tr><th>場所特性</th><th>優先選用</th><th>不得使用</th><th>原因</th></tr>
+    <tr><td>廚房、鍋爐室</td><td class="highlight">定溫式（特種）</td><td>差動式</td><td style="font-size:0.9em;text-align:left;">溫度急升→差動誤動作</td></tr>
+    <tr><td>寢室、走廊</td><td class="highlight">光電式煙霧型</td><td>—</td><td style="font-size:0.9em;text-align:left;">早期煙霧偵測，逃生重要</td></tr>
+    <tr><td>電腦機房</td><td class="highlight">離子式 or 光電式</td><td>定溫式</td><td style="font-size:0.9em;text-align:left;">無煙火源，需早期偵測</td></tr>
+    <tr><td>石化廠、飛機庫</td><td class="highlight">火焰式</td><td>局限型感知器</td><td style="font-size:0.9em;text-align:left;">天花板高、快速燃燒</td></tr>
+    <tr><td>塵埃多的場所</td><td class="highlight">定溫式</td><td>光電式、離子式</td><td style="font-size:0.9em;text-align:left;">塵埃導致誤動作（§120）</td></tr>
+    <tr><td>水蒸氣多的場所</td><td class="highlight">差動式 or 定溫式</td><td>光電式、離子式</td><td style="font-size:0.9em;text-align:left;">水蒸氣影響煙霧偵測</td></tr>
+    <tr><td>天花板高度 ≥ 8m</td><td class="highlight">火焰式 or 分離型</td><td>局限型感知器</td><td style="font-size:0.9em;text-align:left;">超過局限型設置高度上限</td></tr>
+  </table>
+  <div class="warn-box">⚠️ 考題陷阱：廚房絕對不能用差動式！塵埃多的場所不能用光電式！</div>
+</section>
+
+<!-- ⑧ 警戒面積計算精析 -->
+<section style="background:radial-gradient(ellipse at 80% 20%, rgba(232,100,58,0.18) 0%, transparent 55%), #0d1117;">
+  <h2>⭐ 警戒面積計算精析（§119 附表三）</h2>
+  <table class="data-table">
+    <tr><th>感知器種類</th><th>天花板高度</th><th>警戒面積（m²）</th><th>備注</th></tr>
+    <tr><td rowspan="2" class="highlight">差動式局限型</td><td>未達 4m</td><td class="key-num">一種：40　二種：60</td><td>—</td></tr>
+    <tr><td>4m以上未達8m</td><td class="key-num">一種：30　二種：45</td><td>—</td></tr>
+    <tr><td rowspan="2" class="highlight">定溫式局限型</td><td>未達 4m</td><td class="key-num">特種：20　一種：40</td><td>廚房用特種</td></tr>
+    <tr><td>4m以上未達8m</td><td class="key-num">特種：15　一種：30</td><td>—</td></tr>
+    <tr><td rowspan="2" class="highlight">補償式局限型</td><td>未達 4m</td><td class="key-num">一種：40　二種：50</td><td>—</td></tr>
+    <tr><td>4m以上未達8m</td><td class="key-num">一種：30　二種：40</td><td>—</td></tr>
+    <tr><td rowspan="2" class="highlight">光電式局限型</td><td>未達 4m</td><td class="key-num">二種：75　三種：75</td><td>最大警戒面積</td></tr>
+    <tr><td>4m以上未達8m</td><td class="key-num">二種：75</td><td>—</td></tr>
+    <tr><td class="highlight">離子式局限型</td><td>未達 4m</td><td class="key-num">二種：50</td><td>高度≥4m不得用</td></tr>
+    <tr><td class="highlight">定溫式線型</td><td>未達 8m</td><td class="key-num">依規格不同</td><td>每回路≤100m</td></tr>
+  </table>
+  <div class="warn-box">💡 口訣：差動一二（40/60）、定溫特一（20/40）、光電最大（75）</div>
+</section>
+
+<!-- ⑨ 感知器數量計算 -->
+<section>
+  <h2>⭐ 感知器數量計算步驟拆解</h2>
+  <div class="calc-box">
+    <div style="color:var(--accent2); font-weight:700; margin-bottom:8px;">基本公式</div>
+    <div class="calc-formula">感知器數量 N = ⌈ 樓地板面積（m²）÷ 警戒面積（m²） ⌉</div>
+    <div style="color:#aaa; font-size:0.9em;">⌈ ⌉ 表示無條件進位（不足1個仍需設1個）</div>
+  </div>
+  <div class="step-flow" style="margin-top:0.8em;">
+    <div class="step-box"><div class="step-num">①</div><div class="step-text">確認場所天花板高度</div></div>
+    <div class="step-arrow">→</div>
+    <div class="step-box"><div class="step-num">②</div><div class="step-text">選定感知器種類與等級</div></div>
+    <div class="step-arrow">→</div>
+    <div class="step-box"><div class="step-num">③</div><div class="step-text">查附表三取得警戒面積</div></div>
+    <div class="step-arrow">→</div>
+    <div class="step-box"><div class="step-num">④</div><div class="step-text">面積÷警戒面積無條件進位</div></div>
+    <div class="step-arrow">→</div>
+    <div class="step-box"><div class="step-num">⑤</div><div class="step-text">確認設置限制（距梁、距牆）</div></div>
+  </div>
+  <div class="adv-grid-2" style="margin-top:0.8em;">
+    <div class="adv-card">
+      <div class="adv-title" style="color:var(--warn);">⚠ 附加條件</div>
+      <div class="adv-desc">距牆或樑：≧0.6m（局限型）<br>距出風口：≧1.5m<br>不超過裝設高度上限</div>
+    </div>
+    <div class="adv-card">
+      <div class="adv-title" style="color:var(--success);">✓ 正確計算流程</div>
+      <div class="adv-desc">先算面積 → 選感知器 → 查面積 → 進位取整 → 驗證安裝限制</div>
+    </div>
+  </div>
+</section>
+
+<!-- ⑩ 計算題實戰演練 -->
+<section>
+  <h2>⭐ 計算題實戰演練（3題）</h2>
+  <div style="display:grid; grid-template-columns:1fr; gap:10px; font-size:0.9em;">
+    <div class="calc-box fragment">
+      <div style="color:var(--accent2); font-weight:700;">【題1】辦公室 — 差動式二種</div>
+      <div style="color:#aaa; margin:4px 0;">條件：樓地板面積 250m²、天花板高度 3.2m</div>
+      <div class="calc-formula">N = ⌈ 250 ÷ 60 ⌉ = ⌈ 4.17 ⌉ = <span style="color:var(--accent);">5 個</span></div>
+    </div>
+    <div class="calc-box fragment">
+      <div style="color:var(--accent2); font-weight:700;">【題2】廚房 — 定溫式特種</div>
+      <div style="color:#aaa; margin:4px 0;">條件：廚房面積 45m²、天花板高度 3m</div>
+      <div class="calc-formula">N = ⌈ 45 ÷ 20 ⌉ = ⌈ 2.25 ⌉ = <span style="color:var(--accent);">3 個</span></div>
+      <div style="color:var(--warn); font-size:0.85em;">※廚房→定溫式特種，警戒面積20m²</div>
+    </div>
+    <div class="calc-box fragment">
+      <div style="color:var(--accent2); font-weight:700;">【題3】倉庫 — 差動式一種（高天花板）</div>
+      <div style="color:#aaa; margin:4px 0;">條件：倉庫面積 180m²、天花板高度 5.5m</div>
+      <div class="calc-formula">N = ⌈ 180 ÷ 30 ⌉ = ⌈ 6 ⌉ = <span style="color:var(--accent);">6 個</span></div>
+      <div style="color:var(--warn); font-size:0.85em;">※高度4~8m→差動一種警戒面積降為30m²</div>
+    </div>
+  </div>
+</section>
+
+<!-- ⑪ 感知器安裝規定 VIZ -->
+<section>
+  <h2>感知器安裝距離規定</h2>
+  <p style="font-size:0.42em; color:#aaa;">滑桿查看安裝限制細節</p>
+  <div style="position:relative; height:300px; border-radius:12px; overflow:hidden; margin-top:0.3em;">
+    <div id="viz2-before" style="position:absolute;inset:0; background:rgba(255,255,255,0.03); display:flex; flex-direction:column; justify-content:center; padding:20px;">
+      <div style="font-size:0.48em; color:var(--accent2); font-weight:700; text-align:center; margin-bottom:12px;">局限型感知器</div>
+      <table class="data-table" style="font-size:1em;">
+        <tr><th>安裝限制</th><th>規定數值</th></tr>
+        <tr><td>距牆壁或樑</td><td class="key-num">≧ 0.6m</td></tr>
+        <tr><td>距出風口（空調）</td><td class="key-num">≧ 1.5m</td></tr>
+        <tr><td>距燈具或障礙物</td><td class="key-num">≧ 0.5m</td></tr>
+        <tr><td>設置高度上限（差動/定溫）</td><td class="key-num">8m 以下</td></tr>
+      </table>
+    </div>
+    <div id="viz2-after" style="position:absolute;inset:0; background:rgba(232,100,58,0.05); clip-path:inset(0 100% 0 0); display:flex; flex-direction:column; justify-content:center; padding:20px;">
+      <div style="font-size:0.48em; color:var(--accent); font-weight:700; text-align:center; margin-bottom:12px;">光電式分離型感知器</div>
+      <table class="data-table" style="font-size:1em;">
+        <tr><th>安裝限制</th><th>規定數值</th></tr>
+        <tr><td>送光器與受光器間距</td><td class="key-num">5m ～ 100m</td></tr>
+        <tr><td>距天花板</td><td class="key-num">0.3 ～ 1.0m</td></tr>
+        <tr><td>設置高度上限</td><td class="key-num">20m 以下</td></tr>
+        <tr><td>兩組間距</td><td class="key-num">14m 以下</td></tr>
+      </table>
+    </div>
+    <div id="viz2-divider" style="position:absolute;top:0;left:0;width:3px;height:100%; background:linear-gradient(to bottom,transparent,#e8643a,transparent); box-shadow:0 0 12px #e8643a; pointer-events:none;"></div>
+  </div>
+  <input id="viz2-slider" type="range" min="0" max="100" value="0" style="width:80%; margin-top:10px; accent-color:var(--accent);">
+  <div style="font-size:0.36em; color:#555;">← 局限型　　　　　　　　　分離型 →</div>
+  <script>
+    document.getElementById('viz2-slider').addEventListener('input', function() {
+      const v = +this.value;
+      document.getElementById('viz2-after').style.clipPath = `inset(0 ${100-v}% 0 0)`;
+      document.getElementById('viz2-divider').style.left = v + '%';
+    });
+  </script>
+</section>
+
+<!-- ⑫ 受信總機 P型 vs R型 -->
+<section>
+  <h2>受信總機：P型 vs R型</h2>
+  <div class="vs-grid">
+    <div class="vs-col left-col">
+      <div class="vs-label left">P 型（Proprietary）</div>
+      <ul>
+        <li>每回路最多連接 <span style="color:var(--accent);">5 個</span>感知器/手動報警器</li>
+        <li>感知器動作→顯示<span style="color:var(--warn);">回路號碼</span></li>
+        <li>適合小型建物（樓地板面積較小）</li>
+        <li>配線較多，施工成本較高</li>
+        <li>P1型：1 回路　P2型：2 回路以上</li>
+        <li>適用：一般住宅、小型商業</li>
+      </ul>
+    </div>
+    <div class="vs-center">VS</div>
+    <div class="vs-col right-col">
+      <div class="vs-label right">R 型（Record）</div>
+      <ul>
+        <li>以信號傳輸，每個感知器有<span style="color:var(--success);">獨立地址</span></li>
+        <li>感知器動作→顯示<span style="color:var(--success);">個別感知器位置</span></li>
+        <li>適合大型複合式建物（防災中心）</li>
+        <li>配線少，維護方便</li>
+        <li>可連接中繼器，擴充性高</li>
+        <li>適用：醫院、百貨、高層建物</li>
+      </ul>
+    </div>
+  </div>
+  <div class="warn-box" style="margin-top:0.8em;">⚠️ 考試重點：P型每回路上限5個、R型無此限制但需中繼器配合</div>
+</section>
+
+<!-- ⑬ 受信總機設置規定 -->
+<section>
+  <h2>受信總機設置規定（§125）</h2>
+  <div class="adv-grid-2" style="margin-bottom:0.6em;">
+    <div class="law-box">
+      <div class="law-num">設置位置</div>
+      守衛室、值班室或防災中心等<br>
+      經常有人員駐守之處所<br>
+      <span style="color:var(--warn);">⚠ 不得設置在無人場所</span>
+    </div>
+    <div class="law-box">
+      <div class="law-num">操作面板高度</div>
+      距樓地板面高度：<span style="color:var(--accent);">0.8m ～ 1.5m</span><br>
+      確保人員可正常操作<br>
+      前方操作空間：<span style="color:var(--accent);">≧ 1m</span>
+    </div>
+  </div>
+  <table class="data-table">
+    <tr><th>功能要求</th><th>說明</th></tr>
+    <tr><td>回路導通試驗</td><td style="text-align:left;">可在總機進行各回路導通測試</td></tr>
+    <tr><td>備用電源</td><td style="text-align:left;">斷電後可維持正常監視 <span class="key-num">24小時</span>，警報 <span class="key-num">10分鐘</span></td></tr>
+    <tr><td>主音響裝置</td><td style="text-align:left;">設於受信總機，警報音壓 ≧ <span class="key-num">70dB</span></td></tr>
+    <tr><td>火災表示燈</td><td style="text-align:left;">發生火災時，對應回路（或地址）點亮</td></tr>
+    <tr><td>地址顯示（R型）</td><td style="text-align:left;">以文字或圖面顯示發報感知器位置</td></tr>
+  </table>
+</section>
+
+<!-- ⑭ 中繼器與回路設計 -->
+<section>
+  <h2>中繼器與回路設計</h2>
+  <div class="adv-grid" style="grid-template-columns:1fr 1fr 1fr;">
+    <div class="adv-card">
+      <div class="adv-title">末端電阻</div>
+      <div class="adv-desc">每一回路末端裝設<br>用於斷線偵測<br><span style="color:var(--warn);">缺少→無法偵測斷線</span></div>
+    </div>
+    <div class="adv-card">
+      <div class="adv-title">斷線偵測原理</div>
+      <div class="adv-desc">電流通過末端電阻形成迴路<br>斷線→電流中斷→總機顯示故障<br><span style="color:var(--success);">短路→電流增大→也能偵測</span></div>
+    </div>
+    <div class="adv-card">
+      <div class="adv-title">回路容量</div>
+      <div class="adv-desc">P型每回路：<span style="color:var(--accent);">≦5個</span><br>R型：依中繼器規格<br>一般一個中繼器：可連32~256地址</div>
+    </div>
+  </div>
+  <div class="law-box" style="margin-top:0.8em;">
+    <div class="law-num">中繼器設置條件</div>
+    • 感知器回路配線長度過長，或回路數超過受信總機容量時<br>
+    • 中繼器距受信總機：配線電阻不得超過規定值<br>
+    • R型系統：中繼器將感知器的模擬信號轉換為數位信號傳送至總機
+  </div>
+  <div class="warn-box">⚠️ 考試常考：P型每回路上限5個感知器 + 末端電阻偵測斷線原理</div>
+</section>
+
+<!-- ⑮ 手動報警與警鈴 -->
+<section>
+  <h2>手動報警設備規定（§121）</h2>
+  <table class="data-table" style="margin-bottom:0.6em;">
+    <tr><th>設備名稱</th><th>設置規定</th><th>關鍵數字</th></tr>
+    <tr><td class="highlight">手動報警機（發信機）</td><td style="text-align:left;">各樓層從任一點步行距離 ≦ 50m 可達</td><td class="key-num">50m</td></tr>
+    <tr><td class="highlight">啟動裝置高度</td><td style="text-align:left;">距樓地板高度 0.8 ～ 1.5m</td><td class="key-num">0.8~1.5m</td></tr>
+    <tr><td class="highlight">警鈴（報警器）</td><td style="text-align:left;">每一警報分區至少1個，音壓在1m處 ≧ 90dB</td><td class="key-num">90dB</td></tr>
+    <tr><td class="highlight">音響警報</td><td style="text-align:left;">警報分區內任一點音壓 ≧ 60dB</td><td class="key-num">60dB</td></tr>
+    <tr><td class="highlight">緊急電話</td><td style="text-align:left;">15層以上建物各樓層、地下2層以下各樓層</td><td class="key-num">15F / B2F</td></tr>
+  </table>
+  <div class="adv-grid-2">
+    <div class="law-box">
+      <div class="law-num">警報分區劃分原則</div>
+      • 同一樓層為同一警報分區<br>
+      • 每一警報分區樓地板面積：≦ 600m²<br>
+      • 超過600m²：分為2個以上警報分區
+    </div>
+    <div class="law-box">
+      <div class="law-num">優先警報</div>
+      • 火災發生樓層 → 優先鳴動<br>
+      • 地上2層以上：同時鳴動上下各1層<br>
+      • 地下層：全區鳴動
+    </div>
+  </div>
+</section>
+
+<!-- ⑯ 緊急廣播設備 -->
+<section>
+  <h2>緊急廣播設備規定（§126）</h2>
+  <div class="adv-grid" style="grid-template-columns:repeat(4,1fr);">
+    <div class="adv-card">
+      <div class="adv-title">音壓標準</div>
+      <div class="adv-desc">距揚聲器 1m：<span style="color:var(--accent);">≧ 92dB</span><br>廣播區域內：<span style="color:var(--accent);">≧ 60dB</span></div>
+    </div>
+    <div class="adv-card">
+      <div class="adv-title">廣播分區</div>
+      <div class="adv-desc">同一樓層原則上為<br>同一廣播分區<br>依樓地板面積劃分</div>
+    </div>
+    <div class="adv-card">
+      <div class="adv-title">揚聲器設置</div>
+      <div class="adv-desc">各廣播分區各部分<br>步行距離 ≦ <span style="color:var(--accent);">10m</span><br>可接收廣播</div>
+    </div>
+    <div class="adv-card">
+      <div class="adv-title">連動規定</div>
+      <div class="adv-desc">與火警系統連動<br>火警發生→<br>自動播放警報音訊</div>
+    </div>
+  </div>
+  <div class="vs-grid" style="margin-top:0.8em;">
+    <div class="vs-col left-col">
+      <div class="vs-label left">廣播設備 vs 警鈴</div>
+      <ul>
+        <li>廣播：可傳達語音訊息</li>
+        <li>廣播：可指示逃生方向</li>
+        <li>廣播：適合複雜建物</li>
+        <li>音壓要求：<span style="color:var(--accent2);">92dB（廣播）</span></li>
+      </ul>
+    </div>
+    <div class="vs-center">vs</div>
+    <div class="vs-col right-col">
+      <div class="vs-label right">警鈴</div>
+      <ul>
+        <li>警鈴：只能發出警示音</li>
+        <li>警鈴：設置成本低</li>
+        <li>警鈴：適合小型場所</li>
+        <li>音壓要求：<span style="color:var(--warn);">90dB（警鈴）</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ⑰ 瓦斯漏氣警報 -->
+<section>
+  <h2>瓦斯漏氣火警自動警報設備（§134）</h2>
+  <table class="data-table" style="margin-bottom:0.6em;">
+    <tr><th>偵測器種類</th><th>原理</th><th>安裝高度</th><th>適用氣體</th></tr>
+    <tr><td class="highlight">半導體式</td><td style="text-align:left;">氣體吸附→電阻變化</td><td class="key-num">天花板下 0.3m 內（輕於空氣）</td><td>天然氣（甲烷）</td></tr>
+    <tr><td class="highlight">接觸燃燒式</td><td style="text-align:left;">氣體燃燒→溫度升高</td><td class="key-num">距地 0.3m 以下（重於空氣）</td><td>液化石油氣（LPG）</td></tr>
+    <tr><td class="highlight">熱線式（線型）</td><td style="text-align:left;">氣體熱導率變化</td><td style="font-size:0.9em;">依設計</td><td>多種可燃氣體</td></tr>
+  </table>
+  <div class="adv-grid-2">
+    <div class="law-box">
+      <div class="law-num">應設場所（§134）</div>
+      • 使用天然氣的場所（廚房等）<br>
+      • 設有鍋爐或燃氣設備<br>
+      • 總樓地板面積 ≧ 1000m² 的地下街
+    </div>
+    <div class="calc-box" style="margin:0;">
+      <div style="color:var(--accent2); font-weight:700; margin-bottom:6px;">安裝位置口訣</div>
+      天然氣（輕）→ <span style="color:var(--success);">裝高處</span>（天花板 0.3m 內）<br>
+      液化石油氣（重）→ <span style="color:var(--accent);">裝低處</span>（地板 0.3m 內）
+    </div>
+  </div>
+</section>
+
+<!-- ⑱ 避難設施連動 -->
+<section>
+  <h2>避難設施連動規定</h2>
+  <div class="adv-grid" style="grid-template-columns:repeat(3,1fr);">
+    <div class="adv-card">
+      <div class="adv-tag tag-hot">防火門</div>
+      <div class="adv-title">防火門連動關閉</div>
+      <div class="adv-desc">火警信號→連動關閉常開型防火門<br>防止火煙蔓延<br><span style="color:var(--warn);">鬆脫磁性固定器</span></div>
+    </div>
+    <div class="adv-card">
+      <div class="adv-tag tag-key">排煙</div>
+      <div class="adv-title">排煙設備連動</div>
+      <div class="adv-desc">火警信號→啟動排煙設備<br>排煙口開啟、排煙機運轉<br><span style="color:var(--success);">確保逃生路線無煙</span></div>
+    </div>
+    <div class="adv-card">
+      <div class="adv-tag tag-key">電梯</div>
+      <div class="adv-title">電梯管制</div>
+      <div class="adv-desc">火警信號→電梯返回避難層（1F）<br>開門待機，禁止一般使用<br><span style="color:var(--accent);">消防用電梯例外</span></div>
+    </div>
+    <div class="adv-card">
+      <div class="adv-tag tag-hot">照明</div>
+      <div class="adv-title">緊急照明連動</div>
+      <div class="adv-desc">停電/火警→緊急照明自動點亮<br>確保30分鐘以上照度<br>逃生路線 ≧ 1 lux</div>
+    </div>
+    <div class="adv-card">
+      <div class="adv-tag tag-key">空調</div>
+      <div class="adv-title">空調系統停止</div>
+      <div class="adv-desc">火警信號→空調系統停止運轉<br>防止火煙藉空調管道擴散<br><span style="color:var(--success);">排煙機不受影響</span></div>
+    </div>
+    <div class="adv-card">
+      <div class="adv-tag tag-hot">廣播</div>
+      <div class="adv-title">緊急廣播啟動</div>
+      <div class="adv-desc">火警信號→自動切換廣播<br>播放警報音及語音指引<br><span style="color:var(--accent2);">優先鳴動火災樓層</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ⑲ 申論考題①系統設計 -->
+<section style="background:radial-gradient(ellipse at 30% 70%, rgba(232,100,58,0.2) 0%, transparent 55%), #0d1117;">
+  <h2>申論考題 ①：系統設計</h2>
+  <div class="quote-box">
+    【典型題型】某辦公大樓地上 12 層、地下 2 層，各樓層樓地板面積 800m²，天花板高度 3m。試回答：(一)應設置何種火警自動警報設備？(二)各樓層感知器數量如何計算？(三)受信總機應設置何處？
+  </div>
+  <div class="step-flow">
+    <div class="step-box"><div class="step-num">①</div><div class="step-text">確認場所類別→查§112適用條款</div></div>
+    <div class="step-arrow">→</div>
+    <div class="step-box"><div class="step-num">②</div><div class="step-text">選定感知器種類（辦公室→差動或補償）</div></div>
+    <div class="step-arrow">→</div>
+    <div class="step-box"><div class="step-num">③</div><div class="step-text">查附表三警戒面積→計算數量</div></div>
+    <div class="step-arrow">→</div>
+    <div class="step-box"><div class="step-num">④</div><div class="step-text">選定受信總機（P型/R型）→設置位置</div></div>
+    <div class="step-arrow">→</div>
+    <div class="step-box"><div class="step-num">⑤</div><div class="step-text">連動設備（廣播、防火門、電梯）</div></div>
+  </div>
+  <div class="warn-box">💡 答題要點：引用法條→說明計算→結論（數量/位置/規格）三段式結構</div>
+</section>
+
+<!-- ⑳ 申論範文解析① -->
+<section>
+  <h2>申論範文解析 ① — 辦公大樓</h2>
+  <div class="essay-box">
+    <div class="essay-title">答題架構示範（25分題） <span class="essay-score">各段配分</span></div>
+    <div class="essay-section">一、設備適用依據（5分）</div>
+    依「各類場所消防安全設備設置標準」第112條，辦公大樓屬甲類場所，樓地板面積超過500m²，應設置火警自動警報設備。<br><br>
+    <div class="essay-section">二、感知器選用與計算（10分）</div>
+    辦公室天花板高度3m（未達4m），選用差動式局限型二種，警戒面積60m²。<br>
+    各樓層數量：N = ⌈800 ÷ 60⌉ = ⌈13.3⌉ = <strong style="color:var(--accent);">14個</strong><br>
+    全棟14層共需：14 × 14 = <strong style="color:var(--accent);">196個</strong>（含地下層另計）<br><br>
+    <div class="essay-section">三、受信總機設置（5分）</div>
+    依第125條，受信總機設於1樓防災中心（值班室），操作面板高度0.8～1.5m，前方淨空1m。<br>
+    12層以上建物，建議採R型受信總機，可精確顯示個別感知器位置。<br><br>
+    <div class="essay-section">四、連動規定（5分）</div>
+    火警時連動：(1)防火門關閉 (2)排煙設備啟動 (3)電梯管制至1F (4)緊急廣播啟動
+  </div>
+</section>
+
+<!-- ㉑ 申論考題②法規辨析 -->
+<section>
+  <h2>申論考題 ②：法規辨析</h2>
+  <div class="quote-box">
+    【典型題型】試說明下列場所「得免設」火警自動警報設備的條件，並說明原因：(一)地上2層以下建物 (二)設有自動撒水設備的場所
+  </div>
+  <table class="data-table" style="margin-top:0.6em;">
+    <tr><th>免設條件（§113）</th><th>適用情形</th><th>考試重點</th></tr>
+    <tr><td class="highlight">樓地板面積 ≦ 500m²</td><td style="text-align:left;">小規模場所，火災風險相對低</td><td>面積精確數字</td></tr>
+    <tr><td class="highlight">設有自動撒水設備</td><td style="text-align:left;">撒水頭兼具警報功能（流水檢知裝置）</td><td>替代設備原則</td></tr>
+    <tr><td class="highlight">地上2層以下且樓地板面積 ≦ 300m²</td><td style="text-align:left;">小型2層建物</td><td>層數+面積雙重條件</td></tr>
+    <tr><td class="highlight">設有其他同等效力之替代設備</td><td style="text-align:left;">依主管機關認可</td><td>替代性判斷</td></tr>
+  </table>
+  <div class="warn-box">⚠️ 答題陷阱：必須兩個條件都符合才能免設！只符合其一不得免設！</div>
+</section>
+
+<!-- ㉒ 申論範文解析② -->
+<section>
+  <h2>申論範文解析 ② — 免設條件</h2>
+  <div class="essay-box">
+    <div class="essay-title">答題架構示範（20分題）<span class="essay-score">各段配分</span></div>
+    <div class="essay-section">一、法規依據（4分）</div>
+    依設置標準第113條，下列情形得免設火警自動警報設備：<br><br>
+    <div class="essay-section">二、各條件說明（12分）</div>
+    (一) 地上2層以下建物：該類建物規模較小，居住者對場所熟悉，火災時逃生較易，且火勢蔓延空間有限，故放寬免設。惟仍需符合樓地板面積≦300m²之條件。<br><br>
+    (二) 設有自動撒水設備：撒水頭之流水檢知裝置具有警報功能，可代替火警自動警報設備之早期警報功能，且撒水同時抑制火勢，安全性不亞於單獨設置警報設備。<br><br>
+    <div class="essay-section">三、結論（4分）</div>
+    免設規定為例外條款，應嚴格解釋，場所若有任何條件不符，仍應依規設置火警自動警報設備，以確保人員生命財產安全。
+  </div>
+</section>
+
+<!-- ㉓ 申論考題③故障排除 -->
+<section>
+  <h2>申論考題 ③：故障排除 SOP</h2>
+  <div class="adv-grid" style="grid-template-columns:1fr 1fr;">
+    <div class="adv-card">
+      <div class="adv-tag tag-hot">斷線故障</div>
+      <div class="adv-title">斷線偵測與處理</div>
+      <div class="adv-desc" style="text-align:left;">
+        現象：總機顯示「斷線」或回路故障燈亮<br>
+        原因：① 配線斷裂 ② 末端電阻脫落 ③ 接頭氧化<br>
+        SOP：(1)隔離故障回路 (2)用萬用表測回路電阻 (3)逐段排查斷點 (4)修復後導通測試
+      </div>
+    </div>
+    <div class="adv-card">
+      <div class="adv-tag tag-key">短路故障</div>
+      <div class="adv-title">短路偵測與處理</div>
+      <div class="adv-desc" style="text-align:left;">
+        現象：多個感知器同時動作 / 總機過電流<br>
+        原因：① 配線絕緣損壞 ② 潮濕侵入 ③ 施工不良<br>
+        SOP：(1)切斷該回路 (2)量測絕緣電阻（應 ≧ 1MΩ）(3)找出短路點修復
+      </div>
+    </div>
+    <div class="adv-card">
+      <div class="adv-tag tag-hot">誤報處理</div>
+      <div class="adv-title">誤報原因與對策</div>
+      <div class="adv-desc" style="text-align:left;">
+        原因：① 粉塵積聚 ② 蒸氣/高溫 ③ 感知器老化 ④ 裝設位置不當<br>
+        對策：(1)更換適合感知器種類 (2)定期清潔 (3)調整安裝位置
+      </div>
+    </div>
+    <div class="adv-card">
+      <div class="adv-tag tag-key">定期維護</div>
+      <div class="adv-title">定期檢查項目</div>
+      <div class="adv-desc" style="text-align:left;">
+        每半年：外觀檢查、動作試驗<br>
+        每年：綜合功能試驗、絕緣電阻測試<br>
+        依消防法第9條進行自主檢查
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ㉔ 高頻易混淆比較 VIZ -->
+<section>
+  <h2>高頻考點 × 易混淆比較</h2>
+  <p style="font-size:0.42em; color:#aaa;">滑桿查看各組對比</p>
+  <div style="position:relative; height:340px; border-radius:12px; overflow:hidden;">
+    <div id="viz3-before" style="position:absolute;inset:0; background:rgba(255,255,255,0.03); padding:16px;">
+      <div style="font-size:0.44em; color:var(--accent2); font-weight:700; text-align:center; margin-bottom:10px;">差動式 vs 定溫式</div>
+      <table class="data-table" style="font-size:1.05em;">
+        <tr><th>比較項目</th><th style="color:var(--accent2);">差動式</th><th style="color:var(--warn);">定溫式</th></tr>
+        <tr><td>偵測原理</td><td>溫度急升速率</td><td>溫度達設定值</td></tr>
+        <tr><td>廚房適用</td><td style="color:#e57373;">❌ 不適用</td><td style="color:#81c784;">✓ 適用（特種）</td></tr>
+        <tr><td>警戒面積（未達4m）</td><td>一種40、二種60</td><td>特種20、一種40</td></tr>
+        <tr><td>安裝高度上限</td><td>8m</td><td>8m</td></tr>
+        <tr><td>誤動作風險</td><td>高溫環境易誤動</td><td>相對穩定</td></tr>
+      </table>
+    </div>
+    <div id="viz3-after" style="position:absolute;inset:0; background:rgba(79,195,247,0.05); clip-path:inset(0 100% 0 0); padding:16px;">
+      <div style="font-size:0.44em; color:var(--accent); font-weight:700; text-align:center; margin-bottom:10px;">P型受信總機 vs R型受信總機</div>
+      <table class="data-table" style="font-size:1.05em;">
+        <tr><th>比較項目</th><th style="color:var(--accent2);">P 型</th><th style="color:var(--accent);">R 型</th></tr>
+        <tr><td>感知器識別</td><td>回路（Zone）</td><td>個別地址</td></tr>
+        <tr><td>每回路上限</td><td style="color:var(--warn);">5個</td><td>無限制（依中繼器）</td></tr>
+        <tr><td>配線方式</td><td>共通信號線</td><td>信號傳輸線</td></tr>
+        <tr><td>適用建物</td><td>小型建物</td><td>大型/複合建物</td></tr>
+        <tr><td>故障定位</td><td>只知回路</td><td>精確到感知器</td></tr>
+      </table>
+    </div>
+    <div id="viz3-divider" style="position:absolute;top:0;left:0;width:3px;height:100%; background:linear-gradient(to bottom,transparent,#4fc3f7,transparent); box-shadow:0 0 12px #4fc3f7; pointer-events:none;"></div>
+  </div>
+  <input id="viz3-slider" type="range" min="0" max="100" value="0" style="width:80%; margin-top:10px; accent-color:var(--accent2);">
+  <div style="font-size:0.36em; color:#555;">← 差動 vs 定溫　　　　　P型 vs R型 →</div>
+  <script>
+    document.getElementById('viz3-slider').addEventListener('input', function() {
+      const v = +this.value;
+      document.getElementById('viz3-after').style.clipPath = `inset(0 ${100-v}% 0 0)`;
+      document.getElementById('viz3-divider').style.left = v + '%';
+    });
+  </script>
+</section>
+
+<!-- ㉕ 歷屆命題趨勢 -->
+<section style="background:radial-gradient(ellipse at 60% 30%, rgba(79,195,247,0.14) 0%, transparent 55%), #0d1117;">
+  <h2>歷屆考題命題趨勢（近5年）</h2>
+  <div style="margin-top:0.8em;">
+    <div class="trend-row"><div class="trend-label">感知器警戒面積計算</div><div class="trend-bar-wrap"><div class="trend-bar" style="width:92%;"></div></div><div class="trend-pct">92%</div></div>
+    <div class="trend-row"><div class="trend-label">P型/R型受信總機比較</div><div class="trend-bar-wrap"><div class="trend-bar" style="width:85%;"></div></div><div class="trend-pct">85%</div></div>
+    <div class="trend-row"><div class="trend-label">感知器選用（場所判斷）</div><div class="trend-bar-wrap"><div class="trend-bar" style="width:80%;"></div></div><div class="trend-pct">80%</div></div>
+    <div class="trend-row"><div class="trend-label">免設條件（§113）</div><div class="trend-bar-wrap"><div class="trend-bar" style="width:75%;"></div></div><div class="trend-pct">75%</div></div>
+    <div class="trend-row"><div class="trend-label">申論：系統設計（整合題）</div><div class="trend-bar-wrap"><div class="trend-bar" style="width:72%;"></div></div><div class="trend-pct">72%</div></div>
+    <div class="trend-row"><div class="trend-label">手動報警/警鈴規定數字</div><div class="trend-bar-wrap"><div class="trend-bar" style="width:65%;"></div></div><div class="trend-pct">65%</div></div>
+    <div class="trend-row"><div class="trend-label">緊急廣播設備音壓標準</div><div class="trend-bar-wrap"><div class="trend-bar" style="width:58%;"></div></div><div class="trend-pct">58%</div></div>
+    <div class="trend-row"><div class="trend-label">瓦斯漏氣偵測器安裝位置</div><div class="trend-bar-wrap"><div class="trend-bar" style="width:50%;"></div></div><div class="trend-pct">50%</div></div>
+    <div class="trend-row"><div class="trend-label">故障排除（斷線/短路/誤報）</div><div class="trend-bar-wrap"><div class="trend-bar" style="width:45%;"></div></div><div class="trend-pct">45%</div></div>
+  </div>
+</section>
+
+<!-- ㉖ 重點數字口訣 -->
+<section>
+  <h2>重點數字口訣 — 一頁記憶</h2>
+  <div class="mnemonic-grid">
+    <div class="mnemonic-card">
+      <div class="m-title">警戒面積（未達4m）</div>
+      <div class="m-text">
+        差動一種 <span class="m-num">40</span>、二種 <span class="m-num">60</span><br>
+        定溫特種 <span class="m-num">20</span>、一種 <span class="m-num">40</span><br>
+        補償一種 <span class="m-num">40</span>、二種 <span class="m-num">50</span><br>
+        光電二種 <span class="m-num">75</span>（最大！）<br>
+        離子二種 <span class="m-num">50</span>
+      </div>
+    </div>
+    <div class="mnemonic-card">
+      <div class="m-title">安裝距離</div>
+      <div class="m-text">
+        距牆/樑：≧ <span class="m-num">0.6</span>m<br>
+        距出風口：≧ <span class="m-num">1.5</span>m<br>
+        受信總機高度：<span class="m-num">0.8~1.5</span>m<br>
+        發信機步行距離：≦ <span class="m-num">50</span>m<br>
+        廣播揚聲器步行距離：≦ <span class="m-num">10</span>m
+      </div>
+    </div>
+    <div class="mnemonic-card">
+      <div class="m-title">音壓要求</div>
+      <div class="m-text">
+        警鈴（1m處）：≧ <span class="m-num">90</span>dB<br>
+        廣播（1m處）：≧ <span class="m-num">92</span>dB<br>
+        警報分區內：≧ <span class="m-num">60</span>dB<br>
+        受信總機主音響：≧ <span class="m-num">70</span>dB
+      </div>
+    </div>
+    <div class="mnemonic-card">
+      <div class="m-title">備用電源 / 高度限制</div>
+      <div class="m-text">
+        備用電源監視：<span class="m-num">24</span>小時<br>
+        備用電源警報：<span class="m-num">10</span>分鐘<br>
+        差動/定溫高度上限：<span class="m-num">8</span>m<br>
+        光電分離型：<span class="m-num">20</span>m<br>
+        瓦斯（重）裝低：<span class="m-num">0.3</span>m內
+      </div>
+    </div>
+  </div>
+  <div class="warn-box" style="margin-top:0.8em;">🔑 考試必背：差動【40/60】定溫【20/40】光電【75】 | 備電【24H/10min】 | 警鈴【90dB】廣播【92dB】</div>
+</section>
+
+<!-- ㉗ 投票 -->
+<section id="slide-poll">
+  <h2>考前最後衝刺 — 你最需要加強哪個部分？</h2>
+  <div id="poll-options" style="display:flex; flex-direction:column; gap:12px; margin-top:0.8em;"></div>
+  <div style="font-size:0.38em; color:#666; text-align:center; margin-top:0.8em;">
+    已投票：<span id="poll-total">0</span> 人
+  </div>
+</section>
+
+<!-- ㉘ 封底 -->
+<section style="background:radial-gradient(ellipse at 50% 40%, rgba(232,100,58,0.25) 0%, rgba(79,195,247,0.1) 50%, transparent 70%), #0a0e1a;">
+  <div class="end-slide">
+    <div class="big-emoji">🚒</div>
+    <h1 style="color:var(--accent2); font-size:1.8em;">金榜題名！</h1>
+    <p class="tagline" style="font-size:0.65em; color:#aaa; margin-top:0.8em;">
+      熟記法條、精算數字、掌握申論格式<br>消防設備師考試，你可以的！
+    </p>
+    <div class="stat-row" style="margin-top:1.5em;">
+      <div class="stat-card"><div class="num" style="font-size:1.2em;">§119</div><div class="label">感知器關鍵條文</div></div>
+      <div class="stat-card"><div class="num" style="font-size:1.2em;">75m²</div><div class="label">光電式最大警戒面積</div></div>
+      <div class="stat-card"><div class="num" style="font-size:1.2em;">92dB</div><div class="label">廣播音壓標準</div></div>
+    </div>
+    <p style="font-size:0.4em; color:#555; margin-top:1.5em;">製作：Claude Code × html-slide-builder skill</p>
+  </div>
+</section>
+
+</div><!-- .slides -->
+</div><!-- .reveal -->
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script>
+  Reveal.initialize({
+    hash: true, transition: 'slide', transitionSpeed: 'default',
+    backgroundTransition: 'fade', center: true, progress: true,
+    controls: true, slideNumber: 'c/t', plugins: []
+  });
+</script>
+
+<!-- Firebase 文字雲 -->
+<script type="module">
+  import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js';
+  import { getFirestore, collection, addDoc, onSnapshot, serverTimestamp, query, orderBy, doc, setDoc } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js';
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyAYQhNavPSce17XtvDC5xnXyl9iUhW9KjA",
+    authDomain: "teacherstudy-109ef.firebaseapp.com",
+    projectId: "teacherstudy-109ef",
+    storageBucket: "teacherstudy-109ef.firebasestorage.app",
+    messagingSenderId: "196599230156",
+    appId: "1:196599230156:web:cfe55d364df3ae1b9d5c69"
+  };
+  const app = initializeApp(firebaseConfig);
+  const fdb = getFirestore(app);
+
+  // === 文字雲 ===
+  const wordsRef = collection(fdb, 'fire_alarm_wordcloud');
+  const COLORS = ['#4fc3f7','#e8643a','#ffb74d','#81c784','#ce93d8','#80deea','#f48fb1'];
+  let wcData = [];
+
+  window.wcSubmit = async function() {
+    const input = document.getElementById('wc-input');
+    const word = input.value.trim();
+    if (!word) return;
+    const btn = document.getElementById('wc-btn');
+    btn.disabled = true;
+    try { await addDoc(wordsRef, { word, created_at: serverTimestamp() }); input.value = ''; }
+    catch(e) { console.error(e); } finally { btn.disabled = false; }
+  };
+  document.getElementById('wc-input')?.addEventListener('keypress', e => { if (e.key === 'Enter') window.wcSubmit(); });
+  document.getElementById('wc-btn')?.addEventListener('click', window.wcSubmit);
+
+  onSnapshot(query(wordsRef, orderBy('created_at', 'asc')), snap => {
+    const words = []; snap.forEach(doc => words.push(doc.data().word));
+    const counts = {}; words.forEach(w => counts[w] = (counts[w] || 0) + 1);
+    wcData = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+    document.getElementById('wc-total').textContent = words.length;
+    document.getElementById('wc-unique').textContent = wcData.length;
+    const listEl = document.getElementById('wc-list');
+    listEl.innerHTML = wcData.slice(0,12).map(([w,c]) =>
+      `<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.06);">
+        <span>${w}</span><span style="color:var(--accent);font-weight:700;">${c}</span></div>`
+    ).join('') || '<div style="color:#555;padding:8px 0;">尚無資料</div>';
+    const empty = document.getElementById('wc-empty');
+    if (empty) empty.style.display = wcData.length > 0 ? 'none' : '';
+    drawWordCloud();
+  });
+
+  function drawWordCloud() {
+    const canvas = document.getElementById('wc-canvas');
+    if (!canvas || typeof WordCloud === 'undefined') return;
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width < 10 || rect.height < 10) return;
+    canvas.width = rect.width; canvas.height = rect.height;
+    if (wcData.length === 0) return;
+    const maxCount = wcData[0][1];
+    WordCloud(canvas, { list: wcData.map(([w,c]) => [w, Math.max(18, Math.round((c/maxCount)*76))]),
+      gridSize:6, fontFamily:'"Microsoft JhengHei","Noto Sans TC",sans-serif',
+      color: () => COLORS[Math.floor(Math.random()*COLORS.length)],
+      backgroundColor:'transparent', rotateRatio:0.3, shuffle:true });
+  }
+  Reveal.on('slidechanged', e => { if (e.currentSlide?.id === 'slide-wordcloud') setTimeout(drawWordCloud, 150); });
+
+  // === 投票 ===
+  const OPTIONS = [
+    { id: 'a', label: '📐 感知器計算（警戒面積、數量）' },
+    { id: 'b', label: '📜 法規條文（§112～§134 記憶）' },
+    { id: 'c', label: '✍️ 申論答題格式與架構' },
+    { id: 'd', label: '🔧 故障排除與維護 SOP' },
+  ];
+  const pollRef = doc(fdb, 'fire_alarm_poll', 'results');
+  const userId = 'user_' + Math.random().toString(36).slice(2, 9);
+  let myVote = null;
+
+  const container = document.getElementById('poll-options');
+  OPTIONS.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.id = `poll-btn-${opt.id}`;
+    btn.innerHTML = `<div style="display:flex;align-items:center;gap:12px;">
+      <span style="flex:0 0 24px;height:24px;border-radius:50%;border:2px solid rgba(255,255,255,0.3);
+                   display:flex;align-items:center;justify-content:center;font-size:12px;" id="poll-check-${opt.id}"></span>
+      <span style="flex:1;text-align:left;">${opt.label}</span>
+      <span id="poll-bar-wrap-${opt.id}" style="flex:0 0 120px;height:8px;background:rgba(255,255,255,0.1);border-radius:4px;overflow:hidden;">
+        <div id="poll-bar-${opt.id}" style="height:100%;width:0;background:var(--accent2);border-radius:4px;transition:width 0.4s;"></div>
+      </span>
+      <span id="poll-pct-${opt.id}" style="flex:0 0 36px;text-align:right;font-size:0.75em;color:#888;">0%</span>
+    </div>`;
+    btn.style.cssText = `width:100%;padding:12px 16px;background:rgba(255,255,255,0.06);
+      border:1px solid rgba(255,255,255,0.12);border-radius:10px;color:#fff;
+      font-size:0.48em;cursor:pointer;font-family:inherit;text-align:left;`;
+    btn.onclick = () => {
+      myVote = opt.id;
+      const data = {}; data[`votes.${userId}`] = opt.id; data.updated_at = serverTimestamp();
+      setDoc(pollRef, data, { merge: true });
+    };
+    container.appendChild(btn);
+  });
+
+  onSnapshot(pollRef, snap => {
+    const data = snap.data() || {};
+    const votes = data.votes || {};
+    const counts = {}; OPTIONS.forEach(o => counts[o.id] = 0);
+    Object.values(votes).forEach(v => { if (counts[v] !== undefined) counts[v]++; });
+    const total = Object.values(counts).reduce((a,b) => a+b, 0);
+    document.getElementById('poll-total').textContent = total;
+    OPTIONS.forEach(opt => {
+      const pct = total > 0 ? Math.round((counts[opt.id]/total)*100) : 0;
+      document.getElementById(`poll-bar-${opt.id}`).style.width = pct + '%';
+      document.getElementById(`poll-pct-${opt.id}`).textContent = pct + '%';
+      const check = document.getElementById(`poll-check-${opt.id}`);
+      if (myVote === opt.id) { check.textContent = '✓'; check.style.background = 'var(--accent2)'; check.style.borderColor = 'var(--accent2)'; }
+    });
+  });
+</script>
+
+</body>
+</html>
